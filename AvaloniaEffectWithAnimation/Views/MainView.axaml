@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:AvaloniaEffectWithAnimation.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="AvaloniaEffectWithAnimation.Views.MainView"
+			 x:DataType="vm:MainViewModel">
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainViewModel />
+	</Design.DataContext>
+
+	<UserControl.Resources>
+		<DropShadowEffect x:Key="DropShadowEffect1"
+		                  Color="Black"
+		                  BlurRadius="40"
+		                  Opacity="0.5"/>
+	</UserControl.Resources>
+
+	<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+		<Border Background="LightGray"
+				Effect="{StaticResource DropShadowEffect1}"
+				Width="200"
+				Height="200"
+				Padding="20">
+			<Grid>
+				<Grid.Styles>
+					<Style Selector="Grid[Name=Spinner]">
+						<Style.Animations>
+							<Animation Duration="0:0:1.25" IterationCount="Infinite" Easing="SineEaseOut">
+								<KeyFrame Cue="0%">
+									<Setter Property="RotateTransform.Angle" Value="0" />
+								</KeyFrame>
+								<KeyFrame Cue="100%">
+									<Setter Property="RotateTransform.Angle" Value="360" />
+								</KeyFrame>
+							</Animation>
+						</Style.Animations>
+					</Style>
+				</Grid.Styles>
+
+				<Grid x:Name="Spinner">
+					<Arc Stroke="Blue"
+						 StrokeThickness="5"
+						 StartAngle="0"
+						 SweepAngle="180" />
+				</Grid>
+			</Grid>
+		</Border>
+	</StackPanel>
+</UserControl>
